@@ -1,5 +1,11 @@
 # 芋道兼容版变更记录
 
+## 1.9.10-jdk17-20261128
+
+- 目标环境为 Spring Boot 3.5.15 和 JDK 17、25。
+- 同步 1.9.10 源码线的上游文档增量。复验芋道 Spring AI 与 LangChain4j 适配器的工具调用、消息序列化及多轮检查点。
+- 上游提交 `3179af3f3a38`，兼容分支提交 `5d05cd005dc4`。
+
 ## 1.9.10-jdk17-preview-20261120 · 2026-11-20
 
 [Git tag](https://github.com/yudaocode/yudao-langgraph4j/tree/v1.9.10-jdk17-preview-20261120) · [Maven Central BOM](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk17-preview-20261120)
