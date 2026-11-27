@@ -1,5 +1,17 @@
 # yudao-langgraph4j 兼容版
 
+## Maven 最新发布（2026-11-28）
+
+导入 `cn.iocoder.langgraph4j:langgraph4j-bom` 时按宿主选择版本。
+
+| 分支 | 目标环境 | 版本 | Maven 仓库 |
+| --- | --- | --- | --- |
+| `main` | Boot 4.2.0／JDK 17、25 | `1.9.10-jdk25-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk25-20261128/langgraph4j-bom-1.9.10-jdk25-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk25-20261128/langgraph4j-bom-1.9.10-jdk25-20261128.pom) |
+| `main-jdk17` | Boot 3.5.15／JDK 17、25 | `1.9.10-jdk17-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk17-20261128/langgraph4j-bom-1.9.10-jdk17-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk17-20261128/langgraph4j-bom-1.9.10-jdk17-20261128.pom) |
+| `main-jdk8` | Boot 2.7.18／JDK 8 | `1.9.10-jdk8-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk8-20261128/langgraph4j-bom-1.9.10-jdk8-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk8-20261128/langgraph4j-bom-1.9.10-jdk8-20261128.pom) |
+
+本分支的构建提交和变更记录见 [Git tag](https://github.com/yudaocode/yudao-langgraph4j/tree/v1.9.10-jdk25-20261128) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
+
 发版记录见[芋道变更日志](CHANGELOG-YUDAO.md)。
 
 本分支已用 Boot 4.2.0 的独立消费者验证 DynamoDB 父子链，保留此前的续接和分叉行为。
@@ -12,11 +24,11 @@
 
 | 分支 | 已验 Spring Boot / JDK | LangGraph4j 核心 / LangChain4j adapter（源码） | LangChain4j（源码） | Spring AI（源码） | 本仓已发布 BOM |
 | --- | --- | --- | --- | --- | --- |
-| `main` | 4.2.0 / 17、25 | 本仓 core / 本仓 adapter | 芋道 `1.25.0-SNAPSHOT` | `2.1.1-jdk25-SNAPSHOT` | [1.9.10-jdk25-preview-20261120](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk25-preview-20261120) |
-| `main-jdk17` | 3.5.15 / 17、25 | 本仓 core / 本仓 adapter | 芋道 `1.25.0-SNAPSHOT` | `2.1.1-jdk17-SNAPSHOT` | [1.9.10-jdk17-preview-20261120](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk17-preview-20261120) |
-| `main-jdk8` | 2.7.18 / 8 | 本仓1.9.10-jdk8-SNAPSHOT | 本仓 `1.25.0-jdk8-SNAPSHOT` / `1.25.0-beta35-jdk8-SNAPSHOT` | `2.1.1-jdk8-SNAPSHOT` | 本表的 JDK 8 快照从源码安装 |
+| `main` | 4.2.0 / 17、25 | 本仓 core / 本仓 adapter | 芋道 `1.25.0-SNAPSHOT` | `2.1.1-jdk25-SNAPSHOT` | [1.9.10-jdk25-20261128](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk25-20261128) |
+| `main-jdk17` | 3.5.15 / 17、25 | 本仓 core / 本仓 adapter | 芋道 `1.25.0-SNAPSHOT` | `2.1.1-jdk17-SNAPSHOT` | [1.9.10-jdk17-20261128](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk17-20261128) |
+| `main-jdk8` | 2.7.18 / 8 | 本仓1.9.10-jdk8-SNAPSHOT | 本仓 `1.25.0-jdk8-SNAPSHOT` / `1.25.0-beta35-jdk8-SNAPSHOT` | `2.1.1-jdk8-SNAPSHOT` | [1.9.10-jdk8-20261128](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk8-20261128) |
 
-当前分支为 `main`。Maven Central 已发布 [1.9.10-jdk25-preview-20261120](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk25-preview-20261120)，使用 `cn.iocoder.langgraph4j:langgraph4j-bom`。源码开发版本为 `1.9.10-jdk25-SNAPSHOT`。
+当前分支为 `main`。Maven Central 已发布 [1.9.10-jdk25-20261128](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk25-20261128)，使用 `cn.iocoder.langgraph4j:langgraph4j-bom`。源码开发版本为 `1.9.10-jdk25-SNAPSHOT`。
 
 ## 如何使用
 
@@ -28,7 +40,7 @@
         <dependency>
             <groupId>cn.iocoder.langgraph4j</groupId>
             <artifactId>langgraph4j-bom</artifactId>
-            <version>1.9.10-jdk25-preview-20261120</version>
+            <version>1.9.10-jdk25-20261128</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
