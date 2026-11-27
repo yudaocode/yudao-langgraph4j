@@ -1,20 +1,32 @@
 # yudao-langgraph4j 兼容版
 
+## Maven 最新发布（2026-11-28）
+
+导入 `cn.iocoder.langgraph4j:langgraph4j-bom` 时按宿主选择版本。
+
+| 分支 | 目标环境 | 版本 | Maven 仓库 |
+| --- | --- | --- | --- |
+| `main` | Boot 4.2.0／JDK 17、25 | `1.9.10-jdk25-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk25-20261128/langgraph4j-bom-1.9.10-jdk25-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk25-20261128/langgraph4j-bom-1.9.10-jdk25-20261128.pom) |
+| `main-jdk17` | Boot 3.5.15／JDK 17、25 | `1.9.10-jdk17-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk17-20261128/langgraph4j-bom-1.9.10-jdk17-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk17-20261128/langgraph4j-bom-1.9.10-jdk17-20261128.pom) |
+| `main-jdk8` | Boot 2.7.18／JDK 8 | `1.9.10-jdk8-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk8-20261128/langgraph4j-bom-1.9.10-jdk8-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk8-20261128/langgraph4j-bom-1.9.10-jdk8-20261128.pom) |
+
+本分支的构建提交和变更记录见 [Git tag](https://github.com/yudaocode/yudao-langgraph4j/tree/v1.9.10-jdk8-20261128) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
+
 本分支已用 Boot 2.7.18 的独立消费者验证 DynamoDB 父子链，保留此前的续接和分叉行为。
 
 > 版本命名：保留当前源码基线的官方版本号；共用现代制品不加 JDK 后缀，隔离维护的兼容路线添加 `jdk8` / `jdk17` / `jdk25`。SNAPSHOT 尚未发布 Maven Central。JDK 路线后缀不等于最低字节码版本，框架依赖仍按 Boot 版本选择。
 > 完整版本规则与预览命名见 [VERSIONING.md](VERSIONING.md)。
 
 
-保留 LangGraph4j 的 Java 包名与 API，支持 Spring Boot 2/3/4 的组合。Java 8 分支尽量回迁较高版本；Java 17+ 的源码开发版包含本仓核心、DynamoDB Saver 和 Spring AI adapter；LangChain4j adapter 可沿用官方制品。上游源码已对齐 1.9.10（`f36ee0679`）。
+保留 LangGraph4j 的 Java 包名与 API，支持 Spring Boot 2/3/4 的组合。Java 8 分支尽量回迁较高版本；三条路线均包含本仓核心、DynamoDB Saver、Spring AI 和 LangChain4j adapter。
 
 | 分支 | 已验 Spring Boot / JDK | LangGraph4j 核心 / LangChain4j adapter（源码） | LangChain4j（源码） | Spring AI（源码） | 本仓已发布 BOM |
 | --- | --- | --- | --- | --- | --- |
-| `main` | 4.2.0 / 17、25 | 开发版使用本仓 core / 官方1.9.9 adapter | 官方1.23.0 | `2.1.1-jdk25-SNAPSHOT` | [1.9.9-jdk25-20261119](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.9-jdk25-20261119) |
-| `main-jdk17` | 3.5.15 / 17、25 | 开发版使用本仓 core / 官方1.9.9 adapter | 官方1.23.0 | `2.1.1-jdk17-SNAPSHOT` | [1.9.9-jdk17-20261119](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.9-jdk17-20261119) |
-| `main-jdk8` | 2.7.18 / 8 | 本仓1.9.10-jdk8-SNAPSHOT | 本仓 `1.25.0-jdk8-SNAPSHOT` / `1.25.0-beta35-jdk8-SNAPSHOT` | `2.1.1-jdk8-SNAPSHOT` | 本表的 JDK 8 快照从源码安装 |
+| `main` | 4.2.0 / 17、25 | 本仓 core／adapter | 芋道 `1.25.0-SNAPSHOT` | `2.1.1-jdk25-SNAPSHOT` | [1.9.10-jdk25-20261128](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk25-20261128) |
+| `main-jdk17` | 3.5.15 / 17、25 | 本仓 core／adapter | 芋道 `1.25.0-SNAPSHOT` | `2.1.1-jdk17-SNAPSHOT` | [1.9.10-jdk17-20261128](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk17-20261128) |
+| `main-jdk8` | 2.7.18 / 8 | 本仓1.9.10-jdk8-SNAPSHOT | 本仓 `1.25.0-jdk8-SNAPSHOT` / `1.25.0-beta35-jdk8-SNAPSHOT` | `2.1.1-jdk8-SNAPSHOT` | [1.9.10-jdk8-20261128](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk8-20261128) |
 
-当前分支为 `main-jdk8`，源码开发版本为 `1.9.10-jdk8-SNAPSHOT`。Boot 2 / JDK 8 组合可从源码安装。
+当前分支为 `main-jdk8`，源码开发版本为 `1.9.10-jdk8-SNAPSHOT`。Boot 2／JDK 8 的 Maven 安装示例如下。
 
 ## 如何使用
 
@@ -26,7 +38,7 @@
         <dependency>
             <groupId>cn.iocoder.langgraph4j</groupId>
             <artifactId>langgraph4j-bom</artifactId>
-            <version>1.9.10-jdk8-SNAPSHOT</version>
+            <version>1.9.10-jdk8-20261128</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -49,7 +61,7 @@
 </dependency>
 ```
 
-模型 provider 仍需按需添加，例如 Spring AI 路线的 `cn.iocoder.spring-ai:spring-ai-openai`；LangChain4j 路线在 Java 8 用 `cn.iocoder.langchain4j:langchain4j-open-ai`，Java 17+ 用 `dev.langchain4j:langchain4j-open-ai`。对应版本由 BOM 管理。使用一种路线时无需添加另一种 adapter。
+模型 provider 仍需按需添加，例如 Spring AI 路线的 `cn.iocoder.spring-ai:spring-ai-openai`；LangChain4j 路线在 三个分支均用 `cn.iocoder.langchain4j:langchain4j-open-ai`。对应版本由 BOM 管理。使用一种路线时无需添加另一种 adapter。
 
 Boot 2 使用官方 `spring-boot-starter-parent` 时，还需设置以下属性，避免父 POM 直接管理的旧版本覆盖兼容要求：
 
