@@ -1,18 +1,17 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd" child.project.url.inherit.append.path="false">
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>cn.iocoder.langchain4j</groupId>
         <artifactId>langchain4j-parent</artifactId>
-        <version>1.25.0-beta35-jdk8-SNAPSHOT</version>
-        <relativePath/>
+        <version>1.25.0-beta35-jdk8-preview-20261202</version>
+        <relativePath />
     </parent>
     <groupId>cn.iocoder.langgraph4j</groupId>
     <artifactId>langgraph4j-parent</artifactId>
-    <version>1.9.11-jdk8-SNAPSHOT</version>
+    <version>1.9.11-jdk8-20261202</version>
     <packaging>pom</packaging>
     <name>langgraph4j::parent</name>
-    <url>https://github.com/yudaocode/yudao-langgraph4j</url>
     <description>A library for building stateful, multi-agents applications with LLMs</description>
     <licenses>
         <license>
@@ -37,12 +36,6 @@
             <url>https://github.com/yudaocode</url>
         </developer>
     </developers>
-    <scm child.scm.connection.inherit.append.path="false" child.scm.developerConnection.inherit.append.path="false" child.scm.url.inherit.append.path="false">
-        <connection>scm:git:https://github.com/yudaocode/yudao-langgraph4j.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-langgraph4j.git</developerConnection>
-        <url>https://github.com/yudaocode/yudao-langgraph4j/tree/main-jdk8</url>
-        <tag>HEAD</tag>
-    </scm>
     <issueManagement>
         <system>github</system>
         <url>https://github.com/yudaocode/yudao-langgraph4j/issues</url>
@@ -52,9 +45,9 @@
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <langchain4j.version>1.25.0-jdk8-SNAPSHOT</langchain4j.version>
-        <langchain4j.beta>1.25.0-beta35-jdk8-SNAPSHOT</langchain4j.beta>
-        <spring-ai.version>2.1.1-jdk8-SNAPSHOT</spring-ai.version>
+        <langchain4j.version>1.25.0-jdk8-preview-20261202</langchain4j.version>
+        <langchain4j.beta>1.25.0-beta35-jdk8-preview-20261202</langchain4j.beta>
+        <spring-ai.version>2.1.1-jdk8-preview-20261202</spring-ai.version>
         <ag-ui.version>0.1.1</ag-ui.version>
         <flatten-maven-plugin.version>1.5.0</flatten-maven-plugin.version>
         <maven.compiler.release>8</maven.compiler.release>
@@ -185,6 +178,13 @@
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <configuration>
+                    <doclint>none</doclint>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-site-plugin</artifactId>
                 <configuration>
                     <tempWebappDirectory>${project.build.directory}/staging</tempWebappDirectory>
@@ -201,7 +201,14 @@
         <module>langgraph4j-sqlite-saver</module>
         <module>langchain4j/langchain4j-core</module>
         <module>spring-ai/spring-ai-core</module>
-    <module>langgraph4j-redis-saver</module><module>langgraph4j-postgres-saver</module><module>langgraph4j-mysql-saver</module><module>langgraph4j-mongodb-saver</module><module>langgraph4j-cockroachdb-saver</module><module>langgraph4j-dsl</module><module>langgraph4j-dynamodb-saver</module><module>langgraph4j-opentelemetry</module>
+        <module>langgraph4j-redis-saver</module>
+        <module>langgraph4j-postgres-saver</module>
+        <module>langgraph4j-mysql-saver</module>
+        <module>langgraph4j-mongodb-saver</module>
+        <module>langgraph4j-cockroachdb-saver</module>
+        <module>langgraph4j-dsl</module>
+        <module>langgraph4j-dynamodb-saver</module>
+        <module>langgraph4j-opentelemetry</module>
         <module>langchain4j/langchain4j-agent</module>
         <module>spring-ai/spring-ai-agent</module>
         <module>langgraph4j-hazelcast-saver</module>
@@ -218,4 +225,11 @@
         <module>compatibility/javelit-runtime</module>
         <module>javelit</module>
     </modules>
+    <url>https://github.com/yudaocode/yudao-langgraph4j/tree/v1.9.11-jdk8-20261202</url>
+    <scm>
+        <connection>scm:git:https://github.com/yudaocode/yudao-langgraph4j.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-langgraph4j.git</developerConnection>
+        <url>https://github.com/yudaocode/yudao-langgraph4j/tree/v1.9.11-jdk8-20261202</url>
+        <tag>v1.9.11-jdk8-20261202</tag>
+    </scm>
 </project>

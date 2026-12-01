@@ -31,24 +31,19 @@ import static java.util.concurrent.CompletableFuture.completedFuture;
 /**
  * <p>RedisSaver is an extension of MemorySaver that enables persistent,
  * high-performance storage of workflow state in Redis.</p>
- * <p>
- * <b>Redis Data Structures Used:</b>
+ * <p><b>Redis data structures</b></p>
  * <ul>
  *   <li>Hash: stores thread metadata</li>
  *   <li>String: stores active thread lookup by name</li>
  *   <li>Hash: stores checkpoint data</li>
  *   <li>Sorted Set: stores ordered checkpoints by timestamp</li>
  * </ul>
- * </p>
- * <p>
- * <b>Two configuration modes:</b>
- * </p>
+ * <p><b>Configuration modes</b></p>
  * <ol>
  *   <li><b>Direct configuration:</b> Provide host, port, username, password, database</li>
  *   <li><b>Inject RedissonClient:</b> Reuse an existing RedissonClient from your project</li>
  * </ol>
- * <p>
- * <b>Usage Example (Direct Configuration):</b>
+ * <p><b>Direct configuration example</b></p>
  * <pre>
  * var saver = RedisSaver.builder()
  *         .host("localhost")
@@ -57,9 +52,7 @@ import static java.util.concurrent.CompletableFuture.completedFuture;
  *         .database(0)
  *         .build();
  * </pre>
- * </p>
- * <p>
- * <b>Usage Example (Inject RedissonClient):</b>
+ * <p><b>RedissonClient injection example</b></p>
  * <pre>
  * Config config = new Config();
  * config.useSingleServer().setAddress("redis://localhost:6379");
@@ -69,7 +62,6 @@ import static java.util.concurrent.CompletableFuture.completedFuture;
  *         .redissonClient(redissonClient)
  *         .build();
  * </pre>
- * </p>
  */
 public class RedisSaver extends AbstractCheckpointSaver implements LG4JLoggable {
 
@@ -125,14 +117,12 @@ public class RedisSaver extends AbstractCheckpointSaver implements LG4JLoggable 
 
     /**
      * A builder for RedisSaver.
-     * <p>
-     * Supports two configuration modes:
+     * <p>Supports two configuration modes.</p>
      * <ol>
      *   <li>Direct configuration: Set host, port, username, password, database</li>
      *   <li>Inject RedissonClient: Call {@code redissonClient()} to reuse an existing client</li>
      * </ol>
-     * If {@code redissonClient()} is called, direct config options are ignored.
-     * </p>
+     * <p>If {@code redissonClient()} is called, direct config options are ignored.</p>
      */
     public static class Builder {
         private String host = "localhost";

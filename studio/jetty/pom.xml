@@ -1,28 +1,21 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<?xml version='1.0' encoding='utf-8'?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>cn.iocoder.langgraph4j</groupId>
         <artifactId>langgraph4j-parent</artifactId>
-        <version>1.9.11-jdk8-SNAPSHOT</version>
+        <version>1.9.11-jdk8-20261202</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
-
     <artifactId>langgraph4j-studio-jetty</artifactId>
     <packaging>jar</packaging>
     <name>langgraph4j::studio::jetty</name>
     <description>an embed playground webapp to run a Langgraph4j workflow in visual way on Jetty platform</description>
-
     <properties>
-
-
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <jetty.version>9.4.58.v20250814</jetty.version>
         <jackson.version>2.21.4</jackson.version>
     </properties>
-
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -32,7 +25,6 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.eclipse.jetty</groupId>
                 <artifactId>jetty-bom</artifactId>
@@ -40,7 +32,6 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
             <dependency>
                 <groupId>com.fasterxml.jackson</groupId>
                 <artifactId>jackson-bom</artifactId>
@@ -50,35 +41,29 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-
     <dependencies>
         <dependency>
             <groupId>cn.iocoder.langgraph4j</groupId>
             <artifactId>langgraph4j-studio</artifactId>
             <version>${project.version}</version>
         </dependency>
-
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
         </dependency>
-
         <dependency>
             <groupId>org.eclipse.jetty</groupId>
             <artifactId>jetty-server</artifactId>
         </dependency>
-
         <dependency>
             <groupId>org.eclipse.jetty</groupId>
             <artifactId>jetty-servlet</artifactId>
             <version>${jetty.version}</version>
         </dependency>
-
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-jdk14</artifactId>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.langgraph4j</groupId>
             <artifactId>langgraph4j-studio</artifactId>
@@ -86,19 +71,16 @@
             <type>test-jar</type>
             <scope>test</scope>
         </dependency>
-
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j</artifactId>
             <scope>test</scope>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j-ollama</artifactId>
@@ -109,15 +91,12 @@
             <artifactId>langchain4j-mcp</artifactId>
             <scope>test</scope>
         </dependency>
-
-
         <dependency>
             <groupId>cn.iocoder.langgraph4j</groupId>
             <artifactId>langgraph4j-langchain4j-agentexecutor</artifactId>
             <version>${project.version}</version>
             <scope>test</scope>
         </dependency>
-
         <!--
         <dependency>
             <groupId>com.github.victools</groupId>
@@ -133,7 +112,6 @@
         </dependency>
         -->
     </dependencies>
-
     <build>
         <plugins>
             <plugin>
@@ -159,7 +137,9 @@
                         mvn -pl studio/jetty exec:java@test -Djava.util.logging.config.file=studio/logging.properties
                         -->
                         <id>test</id>
-                        <goals><goal>java</goal></goals>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
                         <configuration>
                             <classpathScope>test</classpathScope>
                             <mainClass>org.bsc.langgraph4j.jetty.LangGraphStreamingServerTest</mainClass>
@@ -171,7 +151,9 @@
                         mvn -pl studio/jetty exec:java@agentexecutor -Djava.util.logging.config.file=studio/logging.properties
                         -->
                         <id>agentexecutor</id>
-                        <goals><goal>java</goal></goals>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
                         <configuration>
                             <classpathScope>test</classpathScope>
                             <mainClass>org.bsc.langgraph4j.AgentExecutorStreamingServer</mainClass>
@@ -183,7 +165,9 @@
                         mvn -pl studio/jetty exec:java@adaptiverag -Djava.util.logging.config.file=studio/logging.properties
                         -->
                         <id>adaptiverag</id>
-                        <goals><goal>java</goal></goals>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
                         <configuration>
                             <classpathScope>test</classpathScope>
                             <mainClass>org.bsc.langgraph4j.AdaptiveRAGStreamingServer</mainClass>
@@ -200,4 +184,34 @@
             </plugin>
         </plugins>
     </build>
+    <url>https://github.com/yudaocode/yudao-langgraph4j/tree/v1.9.11-jdk8-20261202</url>
+    <licenses>
+        <license>
+            <name>MIT</name>
+            <url>https://opensource.org/license/mit</url>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <id>bsorrentino</id>
+            <name>Bartolomeo Sorrentino</name>
+            <email>bartolomeo.sorrentino@gmail.com</email>
+        </developer>
+        <developer>
+            <id>lambochen</id>
+            <name>lambochen</name>
+            <email>lambochen@yeah.net</email>
+        </developer>
+        <developer>
+            <id>yudaocode</id>
+            <name>芋道源码</name>
+            <url>https://github.com/yudaocode</url>
+        </developer>
+    </developers>
+    <scm>
+        <connection>scm:git:https://github.com/yudaocode/yudao-langgraph4j.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-langgraph4j.git</developerConnection>
+        <url>https://github.com/yudaocode/yudao-langgraph4j/tree/v1.9.11-jdk8-20261202</url>
+        <tag>v1.9.11-jdk8-20261202</tag>
+    </scm>
 </project>

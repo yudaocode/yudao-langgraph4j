@@ -1,18 +1,15 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
     <parent>
         <groupId>cn.iocoder.langgraph4j</groupId>
         <artifactId>langgraph4j-parent</artifactId>
-        <version>1.9.11-jdk8-SNAPSHOT</version>
+        <version>1.9.11-jdk8-20261202</version>
     </parent>
-
     <artifactId>langgraph4j-dsl</artifactId>
     <packaging>jar</packaging>
     <name>langgraph4j::dsl</name>
     <description>Domain-Specific Language (DSL) for Langgraph4j</description>
-
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
@@ -20,28 +17,23 @@
         <jackson.annotations.version>2.21</jackson.annotations.version>
         <spring-boot.version>2.7.18</spring-boot.version>
     </properties>
-
     <dependencies>
-
         <dependency>
             <groupId>cn.iocoder.langgraph4j</groupId>
             <artifactId>langgraph4j-core</artifactId>
             <version>${project.version}</version>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.spring-ai</groupId>
             <artifactId>spring-ai-jspecify-compat</artifactId>
-        <version>2.1.1-jdk8-SNAPSHOT</version></dependency>
-
+            <version>2.1.1-jdk8-preview-20261202</version>
+        </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-annotations</artifactId>
             <version>${jackson.annotations.version}</version>
             <scope>provided</scope>
         </dependency>
-
-
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -79,9 +71,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-
     </dependencies>
-
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -93,9 +83,36 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-
     <build>
     </build>
-
-
+    <url>https://github.com/yudaocode/yudao-langgraph4j/tree/v1.9.11-jdk8-20261202</url>
+    <licenses>
+        <license>
+            <name>MIT</name>
+            <url>https://opensource.org/license/mit</url>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <id>bsorrentino</id>
+            <name>Bartolomeo Sorrentino</name>
+            <email>bartolomeo.sorrentino@gmail.com</email>
+        </developer>
+        <developer>
+            <id>lambochen</id>
+            <name>lambochen</name>
+            <email>lambochen@yeah.net</email>
+        </developer>
+        <developer>
+            <id>yudaocode</id>
+            <name>芋道源码</name>
+            <url>https://github.com/yudaocode</url>
+        </developer>
+    </developers>
+    <scm>
+        <connection>scm:git:https://github.com/yudaocode/yudao-langgraph4j.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-langgraph4j.git</developerConnection>
+        <url>https://github.com/yudaocode/yudao-langgraph4j/tree/v1.9.11-jdk8-20261202</url>
+        <tag>v1.9.11-jdk8-20261202</tag>
+    </scm>
 </project>
