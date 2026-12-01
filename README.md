@@ -1,16 +1,16 @@
 # yudao-langgraph4j 兼容版
 
-## Maven 最新发布（2026-11-28）
+## Maven 最新发布（2026-12-02）
 
-导入 `cn.iocoder.langgraph4j:langgraph4j-bom` 时按宿主选择版本。
+按宿主环境选择 `cn.iocoder.langgraph4j:langgraph4j-bom` 版本。
 
 | 分支 | 目标环境 | 版本 | Maven 仓库 |
 | --- | --- | --- | --- |
-| `main` | Boot 4.2.0／JDK 17、25 | `1.9.10-jdk25-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk25-20261128/langgraph4j-bom-1.9.10-jdk25-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk25-20261128/langgraph4j-bom-1.9.10-jdk25-20261128.pom) |
-| `main-jdk17` | Boot 3.5.15／JDK 17、25 | `1.9.10-jdk17-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk17-20261128/langgraph4j-bom-1.9.10-jdk17-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk17-20261128/langgraph4j-bom-1.9.10-jdk17-20261128.pom) |
-| `main-jdk8` | Boot 2.7.18／JDK 8 | `1.9.10-jdk8-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk8-20261128/langgraph4j-bom-1.9.10-jdk8-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.10-jdk8-20261128/langgraph4j-bom-1.9.10-jdk8-20261128.pom) |
+| `main` | Boot 4.2.0／JDK 17、25 | `1.9.11-jdk25-20261202` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.11-jdk25-20261202/langgraph4j-bom-1.9.11-jdk25-20261202.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.11-jdk25-20261202/langgraph4j-bom-1.9.11-jdk25-20261202.pom) |
+| `main-jdk17` | Boot 3.5.15／JDK 17、25 | `1.9.11-jdk17-20261202` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.11-jdk17-20261202/langgraph4j-bom-1.9.11-jdk17-20261202.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.11-jdk17-20261202/langgraph4j-bom-1.9.11-jdk17-20261202.pom) |
+| `main-jdk8` | Boot 2.7.18／JDK 8 | `1.9.11-jdk8-20261202` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.11-jdk8-20261202/langgraph4j-bom-1.9.11-jdk8-20261202.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.11-jdk8-20261202/langgraph4j-bom-1.9.11-jdk8-20261202.pom) |
 
-本分支的构建提交和变更记录见 [Git tag](https://github.com/yudaocode/yudao-langgraph4j/tree/v1.9.10-jdk8-20261128) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
+本分支的发版提交和变更见 [Git tag](https://github.com/yudaocode/yudao-langgraph4j/tree/v1.9.11-jdk8-20261202) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
 
 本分支已用 Boot 2.7.18 的独立消费者验证 DynamoDB 父子链，保留此前的续接和分叉行为。
 
@@ -22,11 +22,11 @@
 
 | 分支 | 已验 Spring Boot / JDK | LangGraph4j 核心 / LangChain4j adapter（源码） | LangChain4j（源码） | Spring AI（源码） | 本仓已发布 BOM |
 | --- | --- | --- | --- | --- | --- |
-| `main` | 4.2.0 / 17、25 | 本仓 core／adapter | 芋道 `1.25.0-SNAPSHOT` | `2.1.1-jdk25-SNAPSHOT` | [1.9.10-jdk25-20261128](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk25-20261128) |
-| `main-jdk17` | 3.5.15 / 17、25 | 本仓 core／adapter | 芋道 `1.25.0-SNAPSHOT` | `2.1.1-jdk17-SNAPSHOT` | [1.9.10-jdk17-20261128](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk17-20261128) |
-| `main-jdk8` | 2.7.18 / 8 | 本仓1.9.10-jdk8-SNAPSHOT | 本仓 `1.25.0-jdk8-SNAPSHOT` / `1.25.0-beta35-jdk8-SNAPSHOT` | `2.1.1-jdk8-SNAPSHOT` | [1.9.10-jdk8-20261128](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.10-jdk8-20261128) |
+| `main` | 4.2.0 / 17、25 | 本仓 core／adapter | 芋道 `1.25.0-SNAPSHOT` | `2.1.1-jdk25-SNAPSHOT` | [1.9.11-jdk25-20261202](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.11-jdk25-20261202) |
+| `main-jdk17` | 3.5.15 / 17、25 | 本仓 core／adapter | 芋道 `1.25.0-SNAPSHOT` | `2.1.1-jdk17-SNAPSHOT` | [1.9.11-jdk17-20261202](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.11-jdk17-20261202) |
+| `main-jdk8` | 2.7.18 / 8 | 本仓1.9.11-jdk8-SNAPSHOT | 本仓 `1.25.0-jdk8-SNAPSHOT` / `1.25.0-beta35-jdk8-SNAPSHOT` | `2.1.1-jdk8-SNAPSHOT` | [1.9.11-jdk8-20261202](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.11-jdk8-20261202) |
 
-当前分支为 `main-jdk8`，源码开发版本为 `1.9.10-jdk8-SNAPSHOT`。Boot 2／JDK 8 的 Maven 安装示例如下。
+当前分支为 `main-jdk8`，源码开发版本为 `1.9.11-jdk8-SNAPSHOT`。Boot 2／JDK 8 的 Maven 安装示例如下。
 
 ## 如何使用
 
@@ -38,7 +38,7 @@
         <dependency>
             <groupId>cn.iocoder.langgraph4j</groupId>
             <artifactId>langgraph4j-bom</artifactId>
-            <version>1.9.10-jdk8-20261128</version>
+            <version>1.9.11-jdk8-20261202</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -78,7 +78,7 @@ Boot 2 使用官方 `spring-boot-starter-parent` 时，还需设置以下属性�
 
 ## 可选 checkpoint saver
 
-MySQL、MongoDB、CockroachDB 已纳入兼容验证。Boot3/4 + JDK17/25 复用官方 `org.bsc.langgraph4j` 的1.9.9制品；Boot2/JDK8 使用本仓 `cn.iocoder.langgraph4j` 的1.9.10-jdk8-SNAPSHOT。当前分支BOM已管理对应版本，按需添加：
+MySQL、MongoDB、CockroachDB 已纳入兼容验证。Boot3/4 + JDK17/25 复用官方 `org.bsc.langgraph4j` 的1.9.9制品；Boot2/JDK8 使用本仓 `cn.iocoder.langgraph4j` 的1.9.11-jdk8-SNAPSHOT。当前分支BOM已管理对应版本，按需添加：
 
 ```xml
 <dependency>
@@ -104,7 +104,7 @@ DSL 导出已完成 Java8 /17 /25 验证，按需添加（版本由当前分支 
 
 ## 可选 DynamoDB saver
 
-父子链功能使用本地安装的 `cn.iocoder.langgraph4j:langgraph4j-bom:1.9.10-jdk8-SNAPSHOT`，并引入同分支的 Saver。
+父子链功能使用本地安装的 `cn.iocoder.langgraph4j:langgraph4j-bom:1.9.11-jdk8-SNAPSHOT`，并引入同分支的 Saver。
 
 ```xml
 <dependency>
@@ -113,7 +113,7 @@ DSL 导出已完成 Java8 /17 /25 验证，按需添加（版本由当前分支 
 </dependency>
 ```
 
-使用 `cn.iocoder.langgraph4j:langgraph4j-dynamodb-saver:1.9.10-jdk8-SNAPSHOT`，与本分支同版本的 `langgraph4j-core` 配套。通过 `DynamoDBSaver` 传入已配置的 `DynamoDbClient` 与状态序列化器。启用 S3 offload 时额外引入 AWS SDK `s3` 并提供 `S3Client`。Graph 会把实际载入的检查点或本轮上一个检查点记录为新条目的父检查点。使用带旧检查点 ID 的 `RunnableConfig` 与 `GraphInput.resume(...)` 可以继续旧状态并形成分支。旧数据缺少父 ID 时仍可读取，后续执行会从实际载入的检查点续接。使用官方扩展时，依赖树中应只保留一套 `langgraph4j-core` Java 类。见 [DynamoDB Local 验证](compatibility-tests/dynamodb-lineage)。
+使用 `cn.iocoder.langgraph4j:langgraph4j-dynamodb-saver:1.9.11-jdk8-SNAPSHOT`，与本分支同版本的 `langgraph4j-core` 配套。通过 `DynamoDBSaver` 传入已配置的 `DynamoDbClient` 与状态序列化器。启用 S3 offload 时额外引入 AWS SDK `s3` 并提供 `S3Client`。Graph 会把实际载入的检查点或本轮上一个检查点记录为新条目的父检查点。使用带旧检查点 ID 的 `RunnableConfig` 与 `GraphInput.resume(...)` 可以继续旧状态并形成分支。旧数据缺少父 ID 时仍可读取，后续执行会从实际载入的检查点续接。使用官方扩展时，依赖树中应只保留一套 `langgraph4j-core` Java 类。见 [DynamoDB Local 验证](compatibility-tests/dynamodb-lineage)。
 
 ## 可选 OpenTelemetry
 
@@ -203,7 +203,7 @@ Quarkus 批次覆盖 29 个 Java 8 默认模块。
 mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
   -DarchetypeGroupId=cn.iocoder.langgraph4j \
   -DarchetypeArtifactId=spring-ai-agent-archetype \
-  -DarchetypeVersion=1.9.10-jdk8-SNAPSHOT \
+  -DarchetypeVersion=1.9.11-jdk8-SNAPSHOT \
   -DgroupId=com.example -DartifactId=agent-demo -Dpackage=com.example.agent \
   -Dversion=1.0.0-SNAPSHOT -DinteractiveMode=false
 ```
