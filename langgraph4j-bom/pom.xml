@@ -26,7 +26,7 @@
     <parent>
         <groupId>cn.iocoder.langgraph4j</groupId>
         <artifactId>langgraph4j-parent</artifactId>
-        <version>1.9.10-jdk25-SNAPSHOT</version>
+        <version>1.9.11-jdk25-SNAPSHOT</version>
     </parent>
     <artifactId>langgraph4j-bom</artifactId>
     <packaging>pom</packaging>
@@ -65,28 +65,28 @@
             <dependency>
                 <groupId>cn.iocoder.langgraph4j</groupId>
                 <artifactId>langgraph4j-spring-ai</artifactId>
-                <version>1.9.10-jdk25-SNAPSHOT</version>
+                <version>1.9.11-jdk25-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>cn.iocoder.langgraph4j</groupId>
                 <artifactId>langgraph4j-core</artifactId>
-                <version>1.9.10-jdk25-SNAPSHOT</version>
+                <version>1.9.11-jdk25-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>cn.iocoder.langgraph4j</groupId>
                 <artifactId>langgraph4j-dynamodb-saver</artifactId>
-                <version>1.9.10-jdk25-SNAPSHOT</version>
+                <version>1.9.11-jdk25-SNAPSHOT</version>
             </dependency>
 
             <dependency>
                 <groupId>cn.iocoder.langgraph4j</groupId>
                 <artifactId>langgraph4j-langchain4j</artifactId>
-                <version>1.9.10-jdk25-SNAPSHOT</version>
+                <version>1.9.11-jdk25-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>cn.iocoder.langgraph4j</groupId>
                 <artifactId>langgraph4j-langchain4j-agentexecutor</artifactId>
-                <version>1.9.10-jdk25-SNAPSHOT</version>
+                <version>1.9.11-jdk25-SNAPSHOT</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
