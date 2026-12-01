@@ -5,8 +5,8 @@
  * <ul>
  *   <li>{@link org.bsc.langgraph4j.state.AgentState} - Represents the state of an agent with a map of data.</li>
  *   <li>{@link org.bsc.langgraph4j.state.AgentStateFactory} - A factory interface for creating instances of {@link org.bsc.langgraph4j.state.AgentState}.</li>
- *   <li>{@link org.bsc.langgraph4j.state.AppendableValue} - Represents a value that can be appended to and provides various utility methods.</li>
- *   <li>{@link org.bsc.langgraph4j.state.AppendableValueRW} - A class that implements the {@link org.bsc.langgraph4j.state.AppendableValue} interface and provides functionality to append values to a list and retrieve various properties of the list.</li>
+ *   <li>{@link org.bsc.langgraph4j.state.Channel} - Defines how updates are applied to a state value.</li>
+ *   <li>{@link org.bsc.langgraph4j.state.AppenderChannel} - Appends values to a state list.</li>
  * </ul>
  */
 package org.bsc.langgraph4j.state;

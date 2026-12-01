@@ -124,10 +124,9 @@ public final class CollectionsUtils {
      *
      * @param key – the key represented by this entry
      * @param value – the value represented by this entry
+     * @param <K> the type of the key
+     * @param <V> the type of the value
      * @return new entry
-     * Type parameters:
-     * <K> – the type of the key
-     * <V> – the type of the value
      */
     public static <K,V>  Map.Entry<K,V> entryOf( K key, V value ) {
         return new AbstractMap.SimpleImmutableEntry<>(key, value);

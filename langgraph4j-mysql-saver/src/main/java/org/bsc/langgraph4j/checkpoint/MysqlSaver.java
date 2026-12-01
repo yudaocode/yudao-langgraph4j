@@ -17,9 +17,7 @@ import static java.util.concurrent.CompletableFuture.completedFuture;
  * MysqlSaver is an extension of MemorySaver that enables persistent,
  * reliable storage of workflow state in a MySQL database.
  * </p>
- * <p>
- * Two tables are used to store the workflow state:
- * 
+ * <p>Two tables store the workflow state.</p>
  * <pre>
  *     CREATE TABLE LANGRAPH4J_THREAD (
  *          thread_id VARCHAR(36) PRIMARY KEY,
@@ -43,7 +41,6 @@ import static java.util.concurrent.CompletableFuture.completedFuture;
  *              ON DELETE CASCADE
  *     )
  * </pre>
- * </p>
  * <p>
  * A builder can be used to create an instance of MysqlSaver. The builder
  * allows to configure the following options:
@@ -52,16 +49,13 @@ import static java.util.concurrent.CompletableFuture.completedFuture;
  * - CreateOption : indicates whether the tables should be created or
  * existing tables should be used.
  * </p>
- * <p>
- * Ex:
- * 
+ * <p>Example configuration.</p>
  * <pre>
  * var saver = MysqlSaver.builder()
  *         .createOption(CreateOption.CREATE_OR_REPLACE)
  *         .dataSource(DATA_SOURCE)
  *         .build();
  * </pre>
- * </p>
  */
 public class MysqlSaver extends AbstractMySQLSaver {
 

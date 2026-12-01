@@ -104,7 +104,7 @@ public final class GraphResult {
      * Creates a {@code GraphResult} from the object returning by the AsyncGenerator obtained by StateGraph.stream() call.
      * <p>
      * The method attempts to determine the type of the result and wrap it in a {@code GraphResult}.
-     * Supported types are:
+     * The following types are supported.</p>
      * <ul>
      *     <li>{@code GraphResult} (returns the object itself)</li>
      *     <li>{@code Map} (treated as state data)</li>
@@ -112,8 +112,7 @@ public final class GraphResult {
      *     <li>{@code InterruptionMetadata}</li>
      *     <li>{@code BaseCheckpointSaver.Tag}</li>
      * </ul>
-     * If the input is {@code null}, an empty {@code GraphResult} is returned.
-     * </p>
+     * <p>If the input is {@code null}, an empty {@code GraphResult} is returned.</p>
      *
      * @param result the object to wrap.
      * @return a {@code GraphResult} instance.

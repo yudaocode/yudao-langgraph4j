@@ -180,6 +180,8 @@
                 <configuration>
                     <source>17</source>
                     <release>17</release>
+                    <!-- Vendored Javelit docs use snippet tags unavailable in JDK 17. -->
+                    <doclint>none</doclint>
                 </configuration>
             </plugin>
         </plugins>
