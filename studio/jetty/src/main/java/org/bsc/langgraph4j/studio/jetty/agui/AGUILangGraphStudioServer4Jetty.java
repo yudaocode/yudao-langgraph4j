@@ -1,17 +1,20 @@
 package org.bsc.langgraph4j.studio.jetty.agui;
 
+import javax.servlet.DispatcherType;
 import org.bsc.langgraph4j.agui.sdk.AGUIAgent;
 import org.bsc.langgraph4j.agui.sdk.AGUIAgentRegistry;
 import org.bsc.langgraph4j.studio.agui.AGUILangGraphStudioJacksonSerializer;
 import org.bsc.langgraph4j.studio.agui.AGUILangGraphStudioServer;
+import org.bsc.langgraph4j.studio.jetty.CorsFilter;
+import org.eclipse.jetty.servlet.DefaultServlet;
+import org.eclipse.jetty.servlet.FilterHolder;
 import org.eclipse.jetty.servlet.ServletContextHandler;
 import org.eclipse.jetty.servlet.ServletHolder;
-import org.eclipse.jetty.server.handler.HandlerList;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.ServerConnector;
-import org.eclipse.jetty.server.handler.ResourceHandler;
 import org.eclipse.jetty.util.resource.Resource;
 
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
@@ -94,6 +97,11 @@ public class AGUILangGraphStudioServer4Jetty implements AGUILangGraphStudioServe
             return this;
         }
 
+        public Builder cors(String... allowedOrigins) {
+            final var filter = new CorsFilter(allowedOrigins);
+            return filter( ctx -> ctx.addFilter(new FilterHolder(filter), "/*", EnumSet.of(DispatcherType.REQUEST)));
+        }
+
         public Builder serializer(AGUILangGraphStudioJacksonSerializer serializer) {
             this.serializer = serializer;
             return this;
@@ -113,13 +121,6 @@ public class AGUILangGraphStudioServer4Jetty implements AGUILangGraphStudioServe
             connector.setPort(port);
             server.addConnector(connector);
 
-            var resourceHandler = new ResourceHandler();
-
-            var baseResource = Resource.newClassPathResource("agui/webapp");
-            resourceHandler.setBaseResource(baseResource);
-
-            resourceHandler.setDirectoriesListed(true);
-
             final var context = new ServletContextHandler(ServletContextHandler.SESSIONS);
 
             context.setContextPath("/");
@@ -130,12 +131,17 @@ public class AGUILangGraphStudioServer4Jetty implements AGUILangGraphStudioServe
 
             context.addServlet(new ServletHolder(new StreamServlet(registry, serializer)), "/stream/*");
 
+            context.setBaseResource(Resource.newClassPathResource("agui/webapp"));
+            context.setWelcomeFiles(new String[]{"index.html"});
+            var defaultServlet = new ServletHolder(new DefaultServlet());
+            defaultServlet.setInitParameter("dirAllowed", "true");
+            // The default mapping serves assets while the more specific API mappings take precedence.
+            context.addServlet(defaultServlet, "/");
+
             if( filterHandler != null ) {
                 filterHandler.accept(context);
             }
-            final var handlerList = new HandlerList(resourceHandler, context);
-
-            server.setHandler(handlerList);
+            server.setHandler(context);
 
             return new AGUILangGraphStudioServer4Jetty(server);
         }

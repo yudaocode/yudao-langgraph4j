@@ -9,7 +9,7 @@
     </parent>
     <groupId>cn.iocoder.langgraph4j</groupId>
     <artifactId>langgraph4j-parent</artifactId>
-    <version>1.9.10-jdk8-SNAPSHOT</version>
+    <version>1.9.11-jdk8-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>langgraph4j::parent</name>
     <url>https://github.com/yudaocode/yudao-langgraph4j</url>

@@ -26,7 +26,7 @@
     <parent>
         <groupId>cn.iocoder.langgraph4j</groupId>
         <artifactId>langgraph4j-parent</artifactId>
-        <version>1.9.10-jdk8-SNAPSHOT</version>
+        <version>1.9.11-jdk8-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
     <artifactId>langgraph4j-bom</artifactId>
@@ -135,35 +135,35 @@
             <dependency>
                 <groupId>cn.iocoder.langgraph4j</groupId>
                 <artifactId>langgraph4j-core</artifactId>
-                <version>1.9.10-jdk8-SNAPSHOT</version>
+                <version>1.9.11-jdk8-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>cn.iocoder.langgraph4j</groupId>
                 <artifactId>async-generator</artifactId>
-                <version>1.9.10-jdk8-SNAPSHOT</version>
+                <version>1.9.11-jdk8-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>cn.iocoder.langgraph4j</groupId>
                 <artifactId>langgraph4j-java8-compat</artifactId>
-                <version>1.9.10-jdk8-SNAPSHOT</version>
+                <version>1.9.11-jdk8-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>cn.iocoder.langgraph4j</groupId>
                 <artifactId>langgraph4j-langchain4j</artifactId>
-                <version>1.9.10-jdk8-SNAPSHOT</version>
+                <version>1.9.11-jdk8-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>cn.iocoder.langgraph4j</groupId>
                 <artifactId>langgraph4j-spring-ai</artifactId>
-                <version>1.9.10-jdk8-SNAPSHOT</version>
+                <version>1.9.11-jdk8-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>cn.iocoder.langgraph4j</groupId>
                 <artifactId>langgraph4j-filesystem-saver</artifactId>
-                <version>1.9.10-jdk8-SNAPSHOT</version>
+                <version>1.9.11-jdk8-SNAPSHOT</version>
             </dependency>
-            <dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-sqlite-saver</artifactId><version>1.9.10-jdk8-SNAPSHOT</version></dependency>
-        <dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-redis-saver</artifactId><version>1.9.10-jdk8-SNAPSHOT</version></dependency><dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-postgres-saver</artifactId><version>1.9.10-jdk8-SNAPSHOT</version></dependency><dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-mysql-saver</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-mongodb-saver</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-cockroachdb-saver</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-dsl</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-dynamodb-saver</artifactId><version>${project.version}</version></dependency></dependencies>
+            <dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-sqlite-saver</artifactId><version>1.9.11-jdk8-SNAPSHOT</version></dependency>
+        <dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-redis-saver</artifactId><version>1.9.11-jdk8-SNAPSHOT</version></dependency><dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-postgres-saver</artifactId><version>1.9.11-jdk8-SNAPSHOT</version></dependency><dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-mysql-saver</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-mongodb-saver</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-cockroachdb-saver</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-dsl</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.langgraph4j</groupId><artifactId>langgraph4j-dynamodb-saver</artifactId><version>${project.version}</version></dependency></dependencies>
     </dependencyManagement>
     <build>
         <plugins>

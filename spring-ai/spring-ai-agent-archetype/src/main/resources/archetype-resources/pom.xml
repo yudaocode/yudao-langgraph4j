@@ -36,12 +36,12 @@
 		<dependency>
 			<groupId>cn.iocoder.langgraph4j</groupId>
 			<artifactId>langgraph4j-core</artifactId>
-			<version>1.9.10-jdk8-SNAPSHOT</version>
+			<version>1.9.11-jdk8-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 			<groupId>cn.iocoder.langgraph4j</groupId>
 			<artifactId>langgraph4j-spring-ai</artifactId>
-			<version>1.9.10-jdk8-SNAPSHOT</version>
+			<version>1.9.11-jdk8-SNAPSHOT</version>
 		</dependency>
 
 		<dependency>
@@ -92,7 +92,7 @@
 		<dependency>
 			<groupId>cn.iocoder.langgraph4j</groupId>
 			<artifactId>langgraph4j-studio-springboot</artifactId>
-			<version>1.9.10-jdk8-SNAPSHOT</version>
+			<version>1.9.11-jdk8-SNAPSHOT</version>
 			<scope>test</scope>
 		</dependency>
     </dependencies>
