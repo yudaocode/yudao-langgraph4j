@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>cn.iocoder.langgraph4j</groupId>
     <artifactId>langgraph4j-parent</artifactId>
-    <version>1.9.10-jdk17-SNAPSHOT</version>
+    <version>1.9.11-jdk17-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>langgraph4j::parent</name>
     <url>https://github.com/yudaocode/yudao-langgraph4j</url>
@@ -231,6 +231,16 @@
             <id>hazelcast-saver</id>
             <modules>
                 <module>langgraph4j-hazelcast-saver</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>studio-jetty</id>
+            <modules>
+                <module>langgraph4j-dsl</module>
+                <module>ag-ui/langgraph4j-ag-ui-json</module>
+                <module>ag-ui/langgraph4j-ag-ui-sdk</module>
+                <module>studio/base</module>
+                <module>studio/jetty</module>
             </modules>
         </profile>
     </profiles>
