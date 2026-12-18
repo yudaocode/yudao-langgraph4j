@@ -1,5 +1,7 @@
 # yudao-langgraph4j 兼容版
 
+开发版 `1.9.14-jdk8-SNAPSHOT` 已同步上游 `fb1313c18`，对接芋道 LangChain4j 1.26.0 和 Spring AI 2.1.2 源码线。回归覆盖工具回合、序列化、嵌套子图恢复和 Skill 文本解析。
+
 ## Maven 最新发布（2026-12-02）
 
 按宿主环境选择 `cn.iocoder.langgraph4j:langgraph4j-bom` 版本。
@@ -22,11 +24,11 @@
 
 | 分支 | 已验 Spring Boot / JDK | LangGraph4j 核心 / LangChain4j adapter（源码） | LangChain4j（源码） | Spring AI（源码） | 本仓已发布 BOM |
 | --- | --- | --- | --- | --- | --- |
-| `main` | 4.2.0 / 17、25 | 本仓 core／adapter | 芋道 `1.25.0-SNAPSHOT` | `2.1.1-jdk25-SNAPSHOT` | [1.9.11-jdk25-20261202](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.11-jdk25-20261202) |
-| `main-jdk17` | 3.5.15 / 17、25 | 本仓 core／adapter | 芋道 `1.25.0-SNAPSHOT` | `2.1.1-jdk17-SNAPSHOT` | [1.9.11-jdk17-20261202](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.11-jdk17-20261202) |
-| `main-jdk8` | 2.7.18 / 8 | 本仓1.9.11-jdk8-SNAPSHOT | 本仓 `1.25.0-jdk8-SNAPSHOT` / `1.25.0-beta35-jdk8-SNAPSHOT` | `2.1.1-jdk8-SNAPSHOT` | [1.9.11-jdk8-20261202](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.11-jdk8-20261202) |
+| `main` | 4.2.0 / 17、25 | 本仓 core／adapter | 芋道 `1.26.0-SNAPSHOT` | `2.1.2-jdk25-SNAPSHOT` | [1.9.11-jdk25-20261202](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.11-jdk25-20261202) |
+| `main-jdk17` | 3.5.15 / 17、25 | 本仓 core／adapter | 芋道 `1.26.0-SNAPSHOT` | `2.1.2-jdk17-SNAPSHOT` | [1.9.11-jdk17-20261202](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.11-jdk17-20261202) |
+| `main-jdk8` | 2.7.18 / 8 | 本仓1.9.14-jdk8-SNAPSHOT | 本仓 `1.26.0-jdk8-SNAPSHOT` / `1.26.0-beta36-jdk8-SNAPSHOT` | `2.1.2-jdk8-SNAPSHOT` | [1.9.11-jdk8-20261202](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.11-jdk8-20261202) |
 
-当前分支为 `main-jdk8`，源码开发版本为 `1.9.11-jdk8-SNAPSHOT`。Boot 2／JDK 8 的 Maven 安装示例如下。
+当前分支为 `main-jdk8`，源码开发版本为 `1.9.14-jdk8-SNAPSHOT`。Boot 2／JDK 8 的 Maven 安装示例如下。
 
 ## 如何使用
 
@@ -78,7 +80,7 @@ Boot 2 使用官方 `spring-boot-starter-parent` 时，还需设置以下属性�
 
 ## 可选 checkpoint saver
 
-MySQL、MongoDB、CockroachDB 已纳入兼容验证。Boot3/4 + JDK17/25 复用官方 `org.bsc.langgraph4j` 的1.9.9制品；Boot2/JDK8 使用本仓 `cn.iocoder.langgraph4j` 的1.9.11-jdk8-SNAPSHOT。当前分支BOM已管理对应版本，按需添加：
+MySQL、MongoDB、CockroachDB 已纳入兼容验证。Boot3/4 + JDK17/25 复用官方 `org.bsc.langgraph4j` 的1.9.9制品；Boot2/JDK8 使用本仓 `cn.iocoder.langgraph4j` 的1.9.14-jdk8-SNAPSHOT。当前分支BOM已管理对应版本，按需添加：
 
 ```xml
 <dependency>
@@ -104,7 +106,7 @@ DSL 导出已完成 Java8 /17 /25 验证，按需添加（版本由当前分支 
 
 ## 可选 DynamoDB saver
 
-父子链功能使用本地安装的 `cn.iocoder.langgraph4j:langgraph4j-bom:1.9.11-jdk8-SNAPSHOT`，并引入同分支的 Saver。
+父子链功能使用本地安装的 `cn.iocoder.langgraph4j:langgraph4j-bom:1.9.14-jdk8-SNAPSHOT`，并引入同分支的 Saver。
 
 ```xml
 <dependency>
@@ -113,7 +115,7 @@ DSL 导出已完成 Java8 /17 /25 验证，按需添加（版本由当前分支 
 </dependency>
 ```
 
-使用 `cn.iocoder.langgraph4j:langgraph4j-dynamodb-saver:1.9.11-jdk8-SNAPSHOT`，与本分支同版本的 `langgraph4j-core` 配套。通过 `DynamoDBSaver` 传入已配置的 `DynamoDbClient` 与状态序列化器。启用 S3 offload 时额外引入 AWS SDK `s3` 并提供 `S3Client`。Graph 会把实际载入的检查点或本轮上一个检查点记录为新条目的父检查点。使用带旧检查点 ID 的 `RunnableConfig` 与 `GraphInput.resume(...)` 可以继续旧状态并形成分支。旧数据缺少父 ID 时仍可读取，后续执行会从实际载入的检查点续接。使用官方扩展时，依赖树中应只保留一套 `langgraph4j-core` Java 类。见 [DynamoDB Local 验证](compatibility-tests/dynamodb-lineage)。
+使用 `cn.iocoder.langgraph4j:langgraph4j-dynamodb-saver:1.9.14-jdk8-SNAPSHOT`，与本分支同版本的 `langgraph4j-core` 配套。通过 `DynamoDBSaver` 传入已配置的 `DynamoDbClient` 与状态序列化器。启用 S3 offload 时额外引入 AWS SDK `s3` 并提供 `S3Client`。Graph 会把实际载入的检查点或本轮上一个检查点记录为新条目的父检查点。使用带旧检查点 ID 的 `RunnableConfig` 与 `GraphInput.resume(...)` 可以继续旧状态并形成分支。旧数据缺少父 ID 时仍可读取，后续执行会从实际载入的检查点续接。使用官方扩展时，依赖树中应只保留一套 `langgraph4j-core` Java 类。见 [DynamoDB Local 验证](compatibility-tests/dynamodb-lineage)。
 
 ## 可选 OpenTelemetry
 
@@ -144,7 +146,7 @@ Java8 的7项本地协议/SDK测试与4项上游集成用例均通过；后4项�
 </dependency>
 ```
 
-通过 `AgentExecutor.builder()` 或 `AgentExecutorEx.builder()` 传入 LangChain4j 的模型与工具，编译为 `StateGraph` 后可使用 checkpoint saver 恢复同一线程。使用 MCP 工具时另引入兼容版 `langchain4j-mcp`；使用 Jackson 序列化时引入 `jackson-databind`。LangChain4j 保留 `1.25.0-jdk8-SNAPSHOT`，MCP 采用该分支对应的 beta 制品。
+通过 `AgentExecutor.builder()` 或 `AgentExecutorEx.builder()` 传入 LangChain4j 的模型与工具，编译为 `StateGraph` 后可使用 checkpoint saver 恢复同一线程。使用 MCP 工具时另引入兼容版 `langchain4j-mcp`；使用 Jackson 序列化时引入 `jackson-databind`。LangChain4j 保留 `1.26.0-jdk8-SNAPSHOT`，MCP 采用该分支对应的 beta 制品。
 
 原生 JDK8 通过 47 项组件测试及独立 Boot2 应用的双轮 HTTP 工具调用和检查点恢复。Studio/Javelit 演示和需要云端凭据的测试保留各自的运行前提。
 
@@ -160,7 +162,7 @@ Java8 的7项本地协议/SDK测试与4项上游集成用例均通过；后4项�
 </dependency>
 ```
 
-使用 `org.bsc.langgraph4j.spring.ai.agentexecutor.AgentExecutor` 或 `AgentExecutorEx`，传入 Spring AI `ChatModel` 和工具。Java8 路线复用 `cn.iocoder.spring-ai` 的 `2.1.1-jdk8-SNAPSHOT`，兼容 BOM 管理依赖。支持批注工具、审批中断与恢复、技能文件以及同线程检查点。独立 Boot 2.7 消费验证见 `compatibility-tests/boot-consumer`。
+使用 `org.bsc.langgraph4j.spring.ai.agentexecutor.AgentExecutor` 或 `AgentExecutorEx`，传入 Spring AI `ChatModel` 和工具。Java8 路线复用 `cn.iocoder.spring-ai` 的 `2.1.2-jdk8-SNAPSHOT`，兼容 BOM 管理依赖。支持批注工具、审批中断与恢复、技能文件以及同线程检查点。独立 Boot 2.7 消费验证见 `compatibility-tests/boot-consumer`。
 
 
 ## Oracle 与 Hazelcast Saver（JDK 8）
@@ -203,7 +205,7 @@ Quarkus 批次覆盖 29 个 Java 8 默认模块。
 mvn org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
   -DarchetypeGroupId=cn.iocoder.langgraph4j \
   -DarchetypeArtifactId=spring-ai-agent-archetype \
-  -DarchetypeVersion=1.9.11-jdk8-SNAPSHOT \
+  -DarchetypeVersion=1.9.14-jdk8-SNAPSHOT \
   -DgroupId=com.example -DartifactId=agent-demo -Dpackage=com.example.agent \
   -Dversion=1.0.0-SNAPSHOT -DinteractiveMode=false
 ```
@@ -250,7 +252,7 @@ Boot 2.7.18 / 原生 JDK 8 的独立安装包回归共 10 项通过，覆盖 Spr
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) [![docs](https://img.shields.io/badge/Site-Documentation-blue)][documentation] [![DeepWiki](https://img.shields.io/badge/DeepWiki-docs-0b6?style=flat)](https://deepwiki.com/langgraph4j/langgraph4j) [![Static Badge](https://img.shields.io/badge/maven--snapshots-1.9--SNAPSHOT-blue)][snapshots] [![Maven Central](https://img.shields.io/maven-central/v/org.bsc.langgraph4j/langgraph4j-core.svg)][releases][![discord](https://img.shields.io/discord/1364514593765986365?logo=discord&style=flat)](https://discord.gg/szVVztSYKh)
 
-LangGraph for Java. A library for building stateful, multi-agents applications with LLMs, built for work with [langchain4j] and [Spring AI]
+LangGraph for Java is a library for Graph Engineering, designed to build sophisticated AI agentic architectures within the Java ecosystem. It works seamlessly with both [langchain4j] and [Spring AI].
 > It is inspired by [LangGraph] solution, part of [LangChain AI project].
 
 ## Releases
@@ -261,7 +263,7 @@ Take a look to [What's new in release 1.9](https://langgraph4j.github.io/langgra
 
 | Date         | Release        | info
 |--------------|----------------| ---
-| Nov 29, 2026 | `1.9.11` | last release
+| Dec 14, 2026 | `1.9.14` | last release
 
 
 | Release line | Java baseline | Notes |
@@ -422,7 +424,7 @@ Make sure you are using Java 17 or later.
 **Latest Stable Version (Recommended):**
 ```xml
 <properties>
-    <langgraph4j.version>1.9.11</langgraph4j.version> <!-- Check for the actual latest version -->
+    <langgraph4j.version>1.9.14</langgraph4j.version> <!-- Check for the actual latest version -->
 </properties>
 
 <!-- Optional: Add the Bill of Materials (BOM) to manage langgraph4j module versions -->
@@ -454,7 +456,7 @@ If you want to use the latest unreleased features, you can use a snapshot versio
 <dependency>
     <groupId>org.bsc.langgraph4j</groupId>
     <artifactId>langgraph4j-core</artifactId>
-    <version>1.9.11</version> <!-- Or the current snapshot version -->
+    <version>1.9-SNAPSHOT</version>
 </dependency>
 ```
 You might need to configure your `settings.xml` or `pom.xml` to include the Sonatype OSS snapshots repository:
@@ -737,7 +739,7 @@ We hope this guide helps you get started with LangGraph4j. Happy building!
 
 ## Projects using LangGraph4j
 
-* [LangGraph4j for AI Agents payments | @AgentPay](https://github.com/explorercosmic7-arch/langgraph4j-agentpay-example)
+* [LangGraph4j for AI Agents payments | @AgentPay](https://gitlab.com/avl-group7640349/langgraph4j-agentpay-example)
 * [Agentic CI/CD Orchestrator](https://github.com/veerjain-1/agentic-cicd-orchestrator)
 * [AI-Powered Hiring Workflow](https://github.com/ykpraveen/langchain4j-sample)
 * [OpenHuskyAgent (_Agent Runtime Platform_)](https://github.com/HandleCoding/OpenHuskyAgent/tree/main)
@@ -753,12 +755,13 @@ We hope this guide helps you get started with LangGraph4j. Happy building!
 
 
 ## Articles
+* [A Java AI Agentic Payment with LangGraph4j](https://edgerail.pages.dev/agentpay-langgraph4j/)
 * [Spring AI vs LangGraph4j: Java AI Framework Comparison](https://springdevpro.com/spring-ai/comparison/spring-ai-vs-langgraph4j/)
 * [Building an Agentic Harness with Spring AI and LangGraph4j](https://dev.to/lbobylev/building-an-agentic-harness-with-spring-ai-2j1p)
 * LangGraph4j Series
-  * [Part 1: State Management, Channels Reducers and Human in the Loop](https://www.futurecraft.dev/ai/State-Management/)
-  * [Part 2: Node Hooks, applyBefore, applyWrap, and applyAfter Explained](https://www.futurecraft.dev/ai/Node-Hooks-in-LangGraph4j/)
-  * [Part 3: Framework-Agnostic Nodes — The Adapter Pattern, Explained](https://www.futurecraft.dev/ai/Framework-Agnostic-Nodes-in-LangGraph4j/)
+  * [Part 1: State Management, Channels Reducers and Human in the Loop](https://www.futurecraft.dev/ai/java/State-Management/)
+  * [Part 2: Node Hooks, applyBefore, applyWrap, and applyAfter Explained](https://www.futurecraft.dev/ai/java/Node-Hooks-in-LangGraph4j/)
+  * [Part 3: Framework-Agnostic Nodes — The Adapter Pattern, Explained](https://www.futurecraft.dev/ai/java/Framework-Agnostic-Nodes-in-LangGraph4j/)
 * [LangGraph4j: 5 Practical Steps](https://www.linkedin.com/pulse/langgraph4j-5-practical-steps-vincent-vauban-uot1e)
 * [Building a Multi-Agent Hiring Workflow with Langchain4j and Langgraph4j on Spring Boot](https://dev.to/ykpraveen/building-a-multi-agent-hiring-workflow-with-langchain4j-and-langgraph4j-on-spring-boot-2a15)
 * [Spring AI Recipe: Building a Graph-Based Agentic Workflow with LangGraph4j](https://www.linkedin.com/pulse/spring-ai-recipe-building-graph-based-agentic-workflow-craig-walls-ztfqc/)

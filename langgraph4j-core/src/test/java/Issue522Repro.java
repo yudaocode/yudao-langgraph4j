@@ -1,4 +1,4 @@
-//DEPS org.bsc.langgraph4j:langgraph4j-core:1.9.11
+//DEPS org.bsc.langgraph4j:langgraph4j-core:1.9.14
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
