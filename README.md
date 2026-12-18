@@ -1,5 +1,7 @@
 # yudao-langgraph4j 兼容版
 
+本发布标签的 Maven BOM 为 `cn.iocoder.langgraph4j:langgraph4j-bom:1.9.14-jdk8-20261218`。
+
 JDK 8 默认 32 个模块分批完成安装，779 项通过，SkillsToolTest 中 1 项跳过。Studio Quarkus 测试进程不再继承构建 JVM 的 MAVEN_OPTS，避免把 JDK 17 参数误当成 Maven 命令行选项。流式回归通过消费端确认来控制分片顺序，避免跨秒时误判。
 
 JDK 8 默认 32 个模块分批完成安装，779 项通过，SkillsToolTest 中 1 项跳过。Studio Quarkus 测试进程不再继承构建 JVM 的 MAVEN_OPTS，避免把 JDK 17 参数误当成 Maven 命令行选项。
