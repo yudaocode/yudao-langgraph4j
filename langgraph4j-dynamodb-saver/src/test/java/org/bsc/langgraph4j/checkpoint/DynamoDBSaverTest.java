@@ -77,6 +77,7 @@ public class DynamoDBSaverTest extends AbstractCheckpointSaverTest {
 
     @Container
     static final MinIOContainer minioContainer = new MinIOContainer(myImage)
+            .withTmpFs(java.util.Map.of("/data", "rw,size=512m"))
             .withUserName("minioadmin")
             .withPassword("minioadmin");
 
