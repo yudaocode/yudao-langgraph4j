@@ -1,5 +1,7 @@
 # yudao-langgraph4j 兼容版
 
+本发布标签的 Maven BOM 为 `cn.iocoder.langgraph4j:langgraph4j-bom:1.9.14-jdk17-20261218`。
+
 Boot 3 路线在 JDK 17 上完成默认 7 个模块的分批回归，506 项通过。DynamoDB 测试将 MinIO 数据目录放在容器内的 512 MiB 临时内存盘，Docker 24 环境运行时指定 `-Dapi.version=1.43`。流式回归通过消费端确认来控制分片顺序，避免跨秒时误判。
 
 Boot 3 路线在 JDK 17 上完成默认 7 个模块的分批回归，506 项通过。DynamoDB 测试将 MinIO 数据目录放在容器内的 512 MiB 临时内存盘，Docker 24 环境运行时指定 `-Dapi.version=1.43`。
