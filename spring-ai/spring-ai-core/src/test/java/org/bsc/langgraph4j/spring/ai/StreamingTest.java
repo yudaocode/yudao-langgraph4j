@@ -10,22 +10,17 @@ import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Sinks;
 import reactor.core.scheduler.Schedulers;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class StreamingTest {
-
-    static SimpleDateFormat simpleDateFormat = new SimpleDateFormat("HH:mm:ss");
-
-    private String now() {
-        return simpleDateFormat.format(new Date());
-    }
 
     private ChatResponse createChatResponseWithChunk( String chunk ) {
         final var message = AssistantMessage.builder().content(chunk).build();
@@ -41,30 +36,11 @@ public class StreamingTest {
     @Test
     public void issue335() throws Exception {
 
-        System.out.printf( "main thread %s%n", Thread.currentThread().getName() );
-
-        final Flux<ChatResponse> flux = Flux.create(sink -> {
-            System.out.printf( "flux thread %s%n", Thread.currentThread().getName() );
-            final var firstChunk = "%s_first".formatted(now());
-
-            sink.next( createChatResponseWithChunk(firstChunk) );
-
-            // For example, the first streaming chunk tells the front end that there are several loading animations, with an interval of 5 seconds in the middle.
-            // The second streaming chunk is to render the content after loading.
-            try {
-                // mock the interval of two streaming outputs
-                Thread.sleep(5000);
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-
-            final var secondChunk = "%s_second".formatted(now());
-
-            sink.next(createChatResponseWithChunk(secondChunk));
-
-            sink.complete();
-
-        });
+        // The producer cannot send the second chunk until the consumer has observed the first.
+        Sinks.One<Void> firstReceived = Sinks.one();
+        Flux<ChatResponse> flux = Flux.just(createChatResponseWithChunk("first"))
+                .concatWith(firstReceived.asMono().timeout(Duration.ofSeconds(10))
+                        .thenReturn(createChatResponseWithChunk("second")));
 
         final var generator = StreamingChatGenerator.<MessagesState<Message>>builder()
                 .mapResult(res -> Map.of("messages", res ))
@@ -72,18 +48,16 @@ public class StreamingTest {
                 .startingState(new MessagesState<>( Map.of() ))
                 .build( flux.subscribeOn(Schedulers.parallel()) );
 
+        List<String> chunks = new ArrayList<>();
         for (var output : generator) {
-
-            if( output instanceof StreamingOutput<MessagesState<Message>> streamingOutput ) {
-                final var date = now();
-                final var chunk = streamingOutput.chunk();
-
-                System.out.printf("Actual output time: %s, chunk: %s%n", date, chunk);
-                assertTrue(chunk.startsWith(date));
+            if (output instanceof StreamingOutput<MessagesState<Message>> streamingOutput) {
+                chunks.add(streamingOutput.chunk());
+                if (chunks.size() == 1) {
+                    assertEquals("first", streamingOutput.chunk());
+                    assertEquals(Sinks.EmitResult.OK, firstReceived.tryEmitEmpty());
+                }
             }
-
         }
-
+        assertEquals(List.of("first", "second"), chunks);
     }
-
 }
