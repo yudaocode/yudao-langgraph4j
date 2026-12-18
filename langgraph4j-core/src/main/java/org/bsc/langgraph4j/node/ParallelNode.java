@@ -108,9 +108,12 @@ public class ParallelNode<State extends AgentState> extends Node<State> {
                             .findFirst()
                             .map(generatorEntry -> {
 
+                                // Like the serial path (FIX #104), keep null values: they mark keys for removal
                                 var partialStateWithoutGenerator = partialState.entrySet().stream()
                                         .filter(e -> !Objects.equals(e.getKey(), generatorEntry.getKey()))
-                                        .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+                                        .collect(LinkedHashMap<String, Object>::new,
+                                                (map, entry) -> map.put(entry.getKey(), entry.getValue()),
+                                                Map::putAll);
                                 return evalGenerator((AsyncGenerator<NodeOutput<State>>) generatorEntry.getValue(), partialStateWithoutGenerator);
 
                             })
@@ -137,7 +140,18 @@ public class ParallelNode<State extends AgentState> extends Node<State> {
                 return partialState;
             }
             if (result.isStateData()) {
-                return AgentState.updateState(partialState, result.asStateData(), channels);
+                final var resultValue = result.asStateData();
+                final Map<String, Object> merged = new HashMap<>(AgentState.updateState(partialState, resultValue, channels));
+                // updateState() drops null values and the removal and reset markers, but in a branch
+                // delta they must reach apply() to remove or reset the key in the parent state,
+                // as they do for a plain branch
+                partialState.forEach((key, value) -> {
+                    if ((value == null || value == AgentState.MARK_FOR_REMOVAL || value == AgentState.MARK_FOR_RESET)
+                            && !resultValue.containsKey(key)) {
+                        merged.put(key, value);
+                    }
+                });
+                return merged;
             }
             if (result.isInterruptionMetadata()) {
                 throw new UnsupportedOperationException("Interruption metadata cannot be returned from a parallel branch streaming generator");
