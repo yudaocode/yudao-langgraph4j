@@ -135,6 +135,10 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefire-plugin.version}</version>
                 <configuration>
+                    <!-- Quarkus bootstrap parses MAVEN_OPTS as Maven CLI arguments, including JDK 17-only flags. -->
+                    <excludedEnvironmentVariables>
+                        <excludedEnvironmentVariable>MAVEN_OPTS</excludedEnvironmentVariable>
+                    </excludedEnvironmentVariables>
                     <systemPropertyVariables>
                         <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
                         <maven.home>${maven.home}</maven.home>
@@ -153,6 +157,10 @@
                     </execution>
                 </executions>
                 <configuration>
+                    <!-- Quarkus bootstrap parses MAVEN_OPTS as Maven CLI arguments, including JDK 17-only flags. -->
+                    <excludedEnvironmentVariables>
+                        <excludedEnvironmentVariable>MAVEN_OPTS</excludedEnvironmentVariable>
+                    </excludedEnvironmentVariables>
                     <systemPropertyVariables>
                         <native.image.path>${project.build.directory}/${project.build.finalName}-runner</native.image.path>
                         <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>

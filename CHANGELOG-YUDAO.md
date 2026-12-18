@@ -2,6 +2,8 @@
 
 ## 未发布 · 2026-12-18
 
+- JDK 8 默认 32 个模块分批完成安装，779 项通过，SkillsToolTest 中 1 项跳过。Studio Quarkus 测试进程不再继承构建 JVM 的 MAVEN_OPTS，避免把 JDK 17 参数误当成 Maven 命令行选项。
+
 - 开发版 `1.9.14-jdk8-SNAPSHOT` 已同步上游 `fb1313c18`，对接芋道 LangChain4j 1.26.0 和 Spring AI 2.1.2 源码线。回归覆盖工具回合、序列化、嵌套子图恢复和 Skill 文本解析。
 - 续接到结束节点时保留父检查点标识。
 
