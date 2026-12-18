@@ -1,5 +1,7 @@
 # yudao-langgraph4j 兼容版
 
+本发布标签的 Maven BOM 为 `cn.iocoder.langgraph4j:langgraph4j-bom:1.9.14-jdk25-20261218`。
+
 Boot 4 路线在 JDK 25 上完成默认 7 个模块的分批回归，506 项通过。MinIO 测试使用独立内存盘。流式回归通过消费端确认来控制分片顺序，避免跨秒时误判。
 
 开发版 `1.9.14-jdk25-SNAPSHOT` 已同步上游 `fb1313c18`，对接芋道 LangChain4j 1.26.0 和 Spring AI 2.1.2 源码线。回归覆盖工具回合、序列化、嵌套子图恢复和 Skill 文本解析。
