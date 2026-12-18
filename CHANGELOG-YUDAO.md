@@ -1,7 +1,10 @@
 # 芋道兼容版变更日志
 
-## 未发布 · 2026-12-18
+## 1.9.14-jdk8-20261218
 
+- 目标环境为 Spring Boot 2.7.18 和 JDK 8。
+- 上游提交 `fb1313c18628`，兼容分支提交 `2b8e79ef5eeb`。
+- 已从 Maven Central 逐一回读主 JAR 与 POM，SHA-256 均与签名清单一致。
 - JDK 8 默认 32 个模块分批完成安装，779 项通过，SkillsToolTest 中 1 项跳过。Studio Quarkus 测试进程不再继承构建 JVM 的 MAVEN_OPTS，避免把 JDK 17 参数误当成 Maven 命令行选项。流式回归通过消费端确认来控制分片顺序，避免跨秒时误判。
 
 - JDK 8 默认 32 个模块分批完成安装，779 项通过，SkillsToolTest 中 1 项跳过。Studio Quarkus 测试进程不再继承构建 JVM 的 MAVEN_OPTS，避免把 JDK 17 参数误当成 Maven 命令行选项。

@@ -6,17 +6,19 @@ JDK 8 默认 32 个模块分批完成安装，779 项通过，SkillsToolTest 中
 
 开发版 `1.9.14-jdk8-SNAPSHOT` 已同步上游 `fb1313c18`，对接芋道 LangChain4j 1.26.0 和 Spring AI 2.1.2 源码线。回归覆盖工具回合、序列化、嵌套子图恢复和 Skill 文本解析。
 
-## Maven 最新发布（2026-12-02）
+## Maven 最新发布（2026-12-18）
 
 按宿主环境选择 `cn.iocoder.langgraph4j:langgraph4j-bom` 版本。
 
 | 分支 | 目标环境 | 版本 | Maven 仓库 |
 | --- | --- | --- | --- |
-| `main` | Boot 4.2.0／JDK 17、25 | `1.9.11-jdk25-20261202` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.11-jdk25-20261202/langgraph4j-bom-1.9.11-jdk25-20261202.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.11-jdk25-20261202/langgraph4j-bom-1.9.11-jdk25-20261202.pom) |
-| `main-jdk17` | Boot 3.5.15／JDK 17、25 | `1.9.11-jdk17-20261202` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.11-jdk17-20261202/langgraph4j-bom-1.9.11-jdk17-20261202.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.11-jdk17-20261202/langgraph4j-bom-1.9.11-jdk17-20261202.pom) |
-| `main-jdk8` | Boot 2.7.18／JDK 8 | `1.9.11-jdk8-20261202` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.11-jdk8-20261202/langgraph4j-bom-1.9.11-jdk8-20261202.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.11-jdk8-20261202/langgraph4j-bom-1.9.11-jdk8-20261202.pom) |
+| `main` | Boot 4.2.0／JDK 17、25 | `1.9.14-jdk25-20261218` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.14-jdk25-20261218/langgraph4j-bom-1.9.14-jdk25-20261218.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.14-jdk25-20261218/langgraph4j-bom-1.9.14-jdk25-20261218.pom) |
+| `main-jdk17` | Boot 3.5.15／JDK 17、25 | `1.9.14-jdk17-20261218` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.14-jdk17-20261218/langgraph4j-bom-1.9.14-jdk17-20261218.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.14-jdk17-20261218/langgraph4j-bom-1.9.14-jdk17-20261218.pom) |
+| `main-jdk8` | Boot 2.7.18／JDK 8 | `1.9.14-jdk8-20261218` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.14-jdk8-20261218/langgraph4j-bom-1.9.14-jdk8-20261218.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langgraph4j/langgraph4j-bom/1.9.14-jdk8-20261218/langgraph4j-bom-1.9.14-jdk8-20261218.pom) |
 
-本分支的发版提交和变更见 [Git tag](https://github.com/yudaocode/yudao-langgraph4j/tree/v1.9.11-jdk8-20261202) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
+阿里云镜像可能延迟同步。如有依赖暂时无法解析，可先使用 Maven Central。
+
+本分支的发版提交和变更见 [Git tag](https://github.com/yudaocode/yudao-langgraph4j/tree/v1.9.14-jdk8-20261218) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
 
 本分支已用 Boot 2.7.18 的独立消费者验证 DynamoDB 父子链，保留此前的续接和分叉行为。
 
@@ -28,9 +30,9 @@ JDK 8 默认 32 个模块分批完成安装，779 项通过，SkillsToolTest 中
 
 | 分支 | 已验 Spring Boot / JDK | LangGraph4j 核心 / LangChain4j adapter（源码） | LangChain4j（源码） | Spring AI（源码） | 本仓已发布 BOM |
 | --- | --- | --- | --- | --- | --- |
-| `main` | 4.2.0 / 17、25 | 本仓 core／adapter | 芋道 `1.26.0-SNAPSHOT` | `2.1.2-jdk25-SNAPSHOT` | [1.9.11-jdk25-20261202](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.11-jdk25-20261202) |
-| `main-jdk17` | 3.5.15 / 17、25 | 本仓 core／adapter | 芋道 `1.26.0-SNAPSHOT` | `2.1.2-jdk17-SNAPSHOT` | [1.9.11-jdk17-20261202](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.11-jdk17-20261202) |
-| `main-jdk8` | 2.7.18 / 8 | 本仓1.9.14-jdk8-SNAPSHOT | 本仓 `1.26.0-jdk8-SNAPSHOT` / `1.26.0-beta36-jdk8-SNAPSHOT` | `2.1.2-jdk8-SNAPSHOT` | [1.9.11-jdk8-20261202](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.11-jdk8-20261202) |
+| `main` | 4.2.0 / 17、25 | 本仓 core／adapter | 芋道 `1.26.0-SNAPSHOT` | `2.1.2-jdk25-SNAPSHOT` | [1.9.14-jdk25-20261218](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.14-jdk25-20261218) |
+| `main-jdk17` | 3.5.15 / 17、25 | 本仓 core／adapter | 芋道 `1.26.0-SNAPSHOT` | `2.1.2-jdk17-SNAPSHOT` | [1.9.14-jdk17-20261218](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.14-jdk17-20261218) |
+| `main-jdk8` | 2.7.18 / 8 | 本仓1.9.14-jdk8-SNAPSHOT | 本仓 `1.26.0-jdk8-SNAPSHOT` / `1.26.0-beta36-jdk8-SNAPSHOT` | `2.1.2-jdk8-SNAPSHOT` | [1.9.14-jdk8-20261218](https://central.sonatype.com/artifact/cn.iocoder.langgraph4j/langgraph4j-bom/1.9.14-jdk8-20261218) |
 
 当前分支为 `main-jdk8`，源码开发版本为 `1.9.14-jdk8-SNAPSHOT`。Boot 2／JDK 8 的 Maven 安装示例如下。
 
@@ -44,7 +46,7 @@ JDK 8 默认 32 个模块分批完成安装，779 项通过，SkillsToolTest 中
         <dependency>
             <groupId>cn.iocoder.langgraph4j</groupId>
             <artifactId>langgraph4j-bom</artifactId>
-            <version>1.9.11-jdk8-20261202</version>
+            <version>1.9.14-jdk8-20261218</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
